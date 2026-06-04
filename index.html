@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EcoFuture - Building a Greener Future for Generations to Come. Join us in our mission for sustainability, climate action, wildlife conservation, and community impact.">
+<meta name="keywords" content="EcoFuture, NGO, environment, sustainability, climate action, tree plantation, wildlife conservation">
+<meta name="author" content="EcoFuture NGO">
+<title>EcoFuture — Building a Greener Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --forest: #166534;
+  --emerald: #22C55E;
+  --sky: #38BDF8;
+  --beige: #F5F5DC;
+  --white: #FFFFFF;
+  --dark: #0a1a0e;
+  --dark2: #0f2518;
+  --mid: #1a3a24;
+  --glass: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.15);
+  --text-light: rgba(255,255,255,0.85);
+  --text-muted: rgba(255,255,255,0.55);
+  --shadow-green: 0 8px 40px rgba(34,197,94,0.18);
+  --shadow-card: 0 20px 60px rgba(0,0,0,0.35);
+  --radius: 20px;
+  --radius-lg: 32px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-theme="light"] {
+  --dark: #f0faf2;
+  --dark2: #e8f5ec;
+  --mid: #d4edda;
+  --glass: rgba(22,101,52,0.06);
+  --glass-border: rgba(22,101,52,0.15);
+  --text-light: #1a3a24;
+  --text-muted: #4a7a5a;
+  --shadow-card: 0 20px 60px rgba(22,101,52,0.12);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--dark);
+  color: var(--text-light);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--emerald);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s ease, opacity 0.3s;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(34,197,94,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cursor.hover { transform: scale(2.5); opacity: 0.6; }
+.cursor-ring.hover { transform: scale(1.5); border-color: var(--emerald); }
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--dark);
+  z-index: 99997;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--emerald), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulse 1.2s ease infinite;
+}
+.loader-bar {
+  width: 200px; height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+.loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--sky));
+  border-radius: 10px;
+  animation: load 2s ease forwards;
+}
+@keyframes load { from { width: 0 } to { width: 100% } }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.5 } }
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--emerald), var(--sky));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+nav.scrolled {
+  background: rgba(10,26,14,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 5%;
+  border-bottom: 1px solid var(--glass-border);
+}
+[data-theme="light"] nav.scrolled { background: rgba(240,250,242,0.9); }
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--emerald), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 36px;
+  align-items: center;
+}
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--emerald);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--emerald); }
+
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+.btn-theme {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.btn-theme:hover { background: var(--emerald); color: white; }
+.btn-nav {
+  background: linear-gradient(135deg, var(--forest), var(--emerald));
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-green);
+}
+.btn-nav:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(34,197,94,0.4); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--text-light);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  top: 0; right: -100%;
+  width: min(320px, 85vw);
+  height: 100vh;
+  background: rgba(10,26,14,0.97);
+  backdrop-filter: blur(30px);
+  z-index: 999;
+  padding: 100px 40px 40px;
+  transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.mobile-menu.open { right: 0; }
+.mobile-menu a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--glass-border);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--emerald); }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a4a28 0%, var(--dark) 70%);
+}
+
+.hero-bg-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.leaf-particle {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: float-leaf linear infinite;
+  opacity: 0.6;
+  pointer-events: none;
+}
+@keyframes float-leaf {
+  0% { transform: translateY(100vh) rotate(0deg) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) rotate(720deg) translateX(80px); opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding-top: 100px;
+}
+.hero-text {}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.3);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--emerald);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+.hero-badge span { width: 6px; height: 6px; background: var(--emerald); border-radius: 50%; animation: pulse 1.5s ease infinite; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s ease 0.5s both;
+}
+.hero-title .accent { color: var(--emerald); }
+.hero-title .sky { color: var(--sky); }
+
+.hero-sub {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  max-width: 480px;
+  animation: fadeInUp 0.8s ease 0.7s both;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.9s both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--emerald), #16a34a);
+  color: white;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 8px 30px rgba(34,197,94,0.35);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(34,197,94,0.5); }
+.btn-secondary {
+  background: var(--glass);
+  color: var(--text-light);
+  border: 1px solid var(--glass-border);
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.earth-illustration {
+  width: 420px; height: 420px;
+  position: relative;
+}
+.earth-globe {
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at 35% 35%, #22c55e, #166534 50%, #0a3a1a);
+  border-radius: 50%;
+  position: relative;
+  animation: rotate-globe 20s linear infinite;
+  box-shadow: 
+    inset -30px -10px 60px rgba(0,0,0,0.5),
+    inset 20px 20px 40px rgba(34,197,94,0.2),
+    0 0 80px rgba(34,197,94,0.2),
+    0 0 160px rgba(34,197,94,0.08);
+  overflow: hidden;
+}
+.earth-globe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cellipse cx='120' cy='150' rx='60' ry='45' fill='rgba(56,189,248,0.3)'/%3E%3Cellipse cx='250' cy='120' rx='80' ry='55' fill='rgba(56,189,248,0.25)'/%3E%3Cellipse cx='160' cy='250' rx='90' ry='50' fill='rgba(56,189,248,0.2)'/%3E%3Cellipse cx='310' cy='270' rx='55' ry='60' fill='rgba(56,189,248,0.28)'/%3E%3C/svg%3E") no-repeat center;
+  background-size: cover;
+  border-radius: 50%;
+}
+.earth-globe::after {
+  content: '';
+  position: absolute;
+  top: 5%; left: 10%;
+  width: 30%; height: 30%;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+  filter: blur(10px);
+}
+@keyframes rotate-globe {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.earth-ring {
+  position: absolute;
+  inset: -15%;
+  border: 2px solid rgba(34,197,94,0.2);
+  border-radius: 50%;
+  animation: spin-ring 8s linear infinite;
+}
+.earth-ring2 {
+  position: absolute;
+  inset: -30%;
+  border: 1px solid rgba(56,189,248,0.12);
+  border-radius: 50%;
+  animation: spin-ring 14s linear infinite reverse;
+}
+@keyframes spin-ring { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.hero-trees {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 200px;
+  z-index: 1;
+  pointer-events: none;
+}
+.tree-svg { animation: sway 4s ease-in-out infinite; transform-origin: bottom center; }
+.tree-svg:nth-child(2) { animation-delay: 0.5s; }
+.tree-svg:nth-child(3) { animation-delay: 1s; }
+.tree-svg:nth-child(4) { animation-delay: 1.5s; }
+.tree-svg:nth-child(5) { animation-delay: 0.8s; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   SECTION COMMONS
+   ============================================================ */
+section { padding: 120px 5%; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 16px;
+}
+.section-label::before, .section-label::after {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--emerald);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+.reveal-delay-5 { transition-delay: 0.75s; }
+.reveal-delay-6 { transition-delay: 0.9s; }
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+#about {
+  background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-left {}
+.about-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 40px;
+}
+.value-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+.value-card:hover {
+  background: rgba(34,197,94,0.1);
+  border-color: rgba(34,197,94,0.3);
+  transform: translateY(-4px);
+}
+.value-icon { font-size: 1.8rem; margin-bottom: 12px; }
+.value-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.value-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+.about-right {}
+.about-img-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, #166534, #0a3a1a);
+}
+.about-img-pattern {
+  width: 100%; height: 100%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(34,197,94,0.3) 0%, transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(56,189,248,0.2) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 5rem;
+}
+.timeline {
+  margin-top: 50px;
+  position: relative;
+  padding-left: 32px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--emerald), transparent);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -37px; top: 4px;
+  width: 10px; height: 10px;
+  background: var(--emerald);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(34,197,94,0.2);
+}
+.timeline-year {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--emerald);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.timeline-event {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.timeline-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+/* ============================================================
+   INITIATIVES
+   ============================================================ */
+#initiatives { background: var(--dark2); }
+.initiatives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+.initiative-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  backdrop-filter: blur(16px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.initiative-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(34,197,94,0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.initiative-card:hover::before { opacity: 1; }
+.initiative-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(34,197,94,0.4);
+  box-shadow: var(--shadow-green), var(--shadow-card);
+}
+.initiative-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(56,189,248,0.15));
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+  transition: var(--transition);
+}
+.initiative-card:hover .initiative-icon {
+  background: linear-gradient(135deg, var(--emerald), var(--sky));
+  transform: scale(1.1) rotate(-5deg);
+}
+.initiative-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.initiative-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.btn-learn {
+  background: none;
+  border: 1px solid var(--glass-border);
+  color: var(--emerald);
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-learn:hover {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: white;
+  gap: 10px;
+}
+
+/* ============================================================
+   IMPACT
+   ============================================================ */
+#impact {
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(22,101,52,0.25) 0%, var(--dark) 70%);
+  text-align: center;
+}
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+.impact-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 50px 30px;
+  backdrop-filter: blur(16px);
+  transition: var(--transition);
+}
+.impact-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(34,197,94,0.35);
+  box-shadow: var(--shadow-green);
+}
+.impact-icon { font-size: 2.5rem; margin-bottom: 20px; }
+.impact-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--emerald), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.impact-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+#gallery { background: var(--dark2); }
+.gallery-grid {
+  columns: 3;
+  column-gap: 20px;
+  margin-top: 60px;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+.gallery-item:hover { transform: scale(1.02); box-shadow: var(--shadow-card); }
+.gallery-item .gallery-img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover .gallery-img { transform: scale(1.08); }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,26,14,0.9), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-caption { font-size: 0.9rem; font-weight: 600; color: white; }
+
+/* Gallery placeholder images using CSS */
+.gal-img {
+  width: 100%;
+  aspect-ratio: var(--ar, 4/3);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  border-radius: var(--radius);
+}
+
+/* Lightbox */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 9990;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(20px);
+}
+#lightbox.open { display: flex; }
+.lightbox-inner {
+  max-width: 700px;
+  width: 90%;
+  position: relative;
+  text-align: center;
+}
+.lightbox-inner .gal-img {
+  border-radius: var(--radius-lg);
+  font-size: 6rem;
+  aspect-ratio: 4/3;
+}
+.lightbox-close {
+  position: absolute;
+  top: -50px; right: 0;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: white;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.lightbox-close:hover { background: var(--emerald); }
+.lightbox-caption { margin-top: 16px; color: var(--text-muted); }
+
+/* ============================================================
+   VOLUNTEER
+   ============================================================ */
+#volunteer {
+  background: linear-gradient(135deg, var(--dark) 0%, #0d2b18 100%);
+}
+.volunteer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.volunteer-left {}
+.perks-list { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+.perk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+.perk-item:hover {
+  border-color: rgba(34,197,94,0.3);
+  transform: translateX(6px);
+}
+.perk-icon { font-size: 1.5rem; min-width: 32px; }
+.perk-title { font-weight: 600; margin-bottom: 4px; }
+.perk-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+.volunteer-right {}
+.form-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  backdrop-filter: blur(20px);
+}
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+.form-group { margin-bottom: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+input, select, textarea {
+  width: 100%;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+  background: rgba(34,197,94,0.05);
+}
+input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
+select option { background: #1a3a24; color: white; }
+textarea { resize: vertical; min-height: 100px; }
+.form-check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
+.form-check input[type="checkbox"] {
+  width: 18px; height: 18px;
+  min-width: 18px;
+  margin-top: 2px;
+  accent-color: var(--emerald);
+}
+.form-check label { font-size: 0.85rem; text-transform: none; letter-spacing: 0; }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials { background: var(--dark2); text-align: center; }
+.testimonial-slider {
+  position: relative;
+  max-width: 800px;
+  margin: 60px auto 0;
+  overflow: hidden;
+}
+.testimonial-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.testimonial-card {
+  min-width: 100%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 50px 60px;
+  backdrop-filter: blur(16px);
+  text-align: left;
+}
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--emerald);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.testimonial-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  font-style: italic;
+  color: var(--text-light);
+  margin-bottom: 32px;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.author-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--emerald), var(--forest));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+.author-name { font-weight: 700; margin-bottom: 2px; }
+.author-role { font-size: 0.85rem; color: var(--text-muted); }
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+.dot {
+  width: 8px; height: 8px;
+  background: var(--glass-border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.dot.active { background: var(--emerald); transform: scale(1.4); }
+.slider-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.arrow-btn {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+.arrow-btn:hover { background: var(--emerald); border-color: var(--emerald); }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+#faq { background: var(--dark); }
+.faq-wrap {
+  max-width: 800px;
+  margin: 60px auto 0;
+}
+.faq-item {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.faq-item.open { border-color: rgba(34,197,94,0.4); }
+.faq-q {
+  padding: 24px 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  user-select: none;
+}
+.faq-q:hover { background: rgba(34,197,94,0.08); }
+.faq-icon {
+  width: 28px; height: 28px;
+  background: rgba(34,197,94,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+  font-size: 1rem;
+  color: var(--emerald);
+}
+.faq-item.open .faq-icon { background: var(--emerald); color: white; transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.23, 1, 0.32, 1), padding 0.4s ease;
+  background: rgba(0,0,0,0.15);
+  padding: 0 28px;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 20px 28px 24px; }
+.faq-a p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact { background: var(--dark2); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  margin-top: 60px;
+}
+.contact-info {}
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+.contact-detail:hover {
+  border-color: rgba(34,197,94,0.3);
+  transform: translateX(4px);
+}
+.contact-detail-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(56,189,248,0.15));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.contact-detail-text { font-size: 0.9rem; }
+.contact-detail-label { font-weight: 700; margin-bottom: 2px; }
+.contact-detail-val { color: var(--text-muted); }
+.contact-detail-val a { color: var(--emerald); text-decoration: none; }
+.contact-detail-val a:hover { text-decoration: underline; }
+
+.social-links { display: flex; gap: 12px; margin-top: 24px; }
+.social-btn {
+  width: 44px; height: 44px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+.social-btn:hover { background: var(--emerald); border-color: var(--emerald); transform: translateY(-3px); }
+
+.map-placeholder {
+  height: 180px;
+  background: linear-gradient(135deg, rgba(22,101,52,0.3), rgba(56,189,248,0.2));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  backdrop-filter: blur(10px);
+}
+.map-placeholder span { font-size: 2rem; }
+
+.contact-right .form-card { height: 100%; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #060f09;
+  border-top: 1px solid var(--glass-border);
+  padding: 80px 5% 32px;
+}
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--emerald), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+  display: block;
+}
+.footer-tagline { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+.newsletter-form { display: flex; gap: 8px; margin-top: 16px; }
+.newsletter-form input {
+  flex: 1;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  color: white;
+  font-size: 0.9rem;
+}
+.newsletter-form button {
+  background: var(--emerald);
+  border: none;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.newsletter-form button:hover { background: #16a34a; transform: translateY(-2px); }
+
+.footer-col h4 {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+.footer-col ul a:hover { color: var(--emerald); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.3);
+}
+.footer-bottom a { color: var(--emerald); text-decoration: none; }
+
+/* ============================================================
+   FLOATING ACTION BUTTON
+   ============================================================ */
+#fab {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.fab-btn {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--emerald), var(--forest));
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: white;
+  box-shadow: 0 8px 30px rgba(34,197,94,0.4);
+  transition: var(--transition);
+}
+.fab-btn:hover { transform: scale(1.15); box-shadow: 0 12px 40px rgba(34,197,94,0.6); }
+.fab-btn.top-btn { background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-light); box-shadow: none; }
+.fab-btn.top-btn:hover { background: var(--forest); }
+
+/* ============================================================
+   STATS / SUSTAINABILITY SECTION
+   ============================================================ */
+.sustainability-bar {
+  background: var(--dark);
+  padding: 40px 5%;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+.ticker-wrap {
+  display: flex;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 40px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.ticker-item span { color: var(--emerald); font-weight: 700; }
+.ticker-sep { color: rgba(34,197,94,0.3); margin: 0 8px; }
+@keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
+  .hero-text { display: flex; flex-direction: column; align-items: center; }
+  .hero-ctas { justify-content: center; }
+  .earth-illustration { width: 300px; height: 300px; }
+  .initiatives-grid { grid-template-columns: repeat(2, 1fr); }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
+  .about-right { order: -1; }
+  .about-img-wrap { aspect-ratio: 16/9; }
+  .volunteer-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  nav .nav-links { display: none; }
+  .nav-actions .btn-nav { display: none; }
+  .hamburger { display: flex; }
+}
+@media (max-width: 640px) {
+  section { padding: 80px 5%; }
+  .initiatives-grid { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .about-values { grid-template-columns: 1fr; }
+  .gallery-grid { columns: 2; }
+  .testimonial-card { padding: 36px 28px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 32px 24px; }
+  #fab { bottom: 20px; right: 20px; }
+  .hero-title { font-size: 2.4rem; }
+  .earth-illustration { width: 220px; height: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo">🌿 EcoFuture</div>
+  <p style="margin-top:12px;color:var(--text-muted);font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;">Building a Greener World</p>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">🌿 EcoFuture</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#initiatives">Initiatives</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    <a href="#volunteer" class="btn-nav">Join Us →</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#initiatives" class="mobile-link">Initiatives</a>
+  <a href="#impact" class="mobile-link">Impact</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#volunteer" class="mobile-link">Volunteer</a>
+  <a href="#testimonials" class="mobile-link">Stories</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <canvas class="hero-bg-canvas" id="heroCanvas"></canvas>
+  <div id="leafContainer"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge"><span></span>Environmental NGO Since 2015</div>
+      <h1 class="hero-title">
+        Building a <span class="accent">Greener</span> Future<br>
+        for <span class="sky">Generations</span> to Come
+      </h1>
+      <p class="hero-sub">
+        We unite communities, governments, and changemakers to protect our planet through sustainable action, conservation, and environmental education.
+      </p>
+      <div class="hero-ctas">
+        <a href="#volunteer" class="btn-primary">🌱 Join Us</a>
+        <a href="#impact" class="btn-secondary">Explore Impact →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="earth-illustration">
+        <div class="earth-ring2"></div>
+        <div class="earth-ring"></div>
+        <div class="earth-globe"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Trees -->
+  <div class="hero-trees">
+    <svg class="tree-svg" width="60" height="120" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.3">
+      <rect x="26" y="80" width="8" height="40" fill="#166534"/>
+      <polygon points="30,5 55,55 5,55" fill="#22C55E"/>
+      <polygon points="30,25 50,65 10,65" fill="#166534"/>
+    </svg>
+    <svg class="tree-svg" width="80" height="160" viewBox="0 0 80 160" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+      <rect x="34" y="110" width="12" height="50" fill="#166534"/>
+      <polygon points="40,5 75,75 5,75" fill="#22C55E"/>
+      <polygon points="40,30 70,90 10,90" fill="#1a5c34"/>
+    </svg>
+    <svg class="tree-svg" width="50" height="100" viewBox="0 0 50 100" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.25">
+      <rect x="21" y="65" width="8" height="35" fill="#166534"/>
+      <polygon points="25,5 48,50 2,50" fill="#15803d"/>
+      <polygon points="25,20 44,60 6,60" fill="#166534"/>
+    </svg>
+    <svg class="tree-svg" width="70" height="140" viewBox="0 0 70 140" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.4">
+      <rect x="30" y="95" width="10" height="45" fill="#166534"/>
+      <polygon points="35,5 65,65 5,65" fill="#22C55E"/>
+      <polygon points="35,28 60,80 10,80" fill="#166534"/>
+    </svg>
+    <svg class="tree-svg" width="55" height="110" viewBox="0 0 55 110" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.35">
+      <rect x="23" y="72" width="9" height="38" fill="#166534"/>
+      <polygon points="27.5,5 52,60 3,60" fill="#16a34a"/>
+      <polygon points="27.5,25 48,70 7,70" fill="#166534"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     SUSTAINABILITY TICKER
+     ============================================================ -->
+<div class="sustainability-bar">
+  <div class="ticker-wrap" id="ticker">
+    <div class="ticker-item">🌱 <span>50,000+</span> Trees Planted <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🤝 <span>10,000+</span> Volunteers <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🏘️ <span>100+</span> Communities Reached <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">♻️ <span>250 Tons</span> Waste Recycled <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🌊 <span>30+</span> Beach Cleanups <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🐾 <span>15</span> Wildlife Habitats Protected <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">☀️ <span>5,000</span> Families on Renewables <span class="ticker-sep">✦</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item">🌱 <span>50,000+</span> Trees Planted <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🤝 <span>10,000+</span> Volunteers <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🏘️ <span>100+</span> Communities Reached <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">♻️ <span>250 Tons</span> Waste Recycled <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🌊 <span>30+</span> Beach Cleanups <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">🐾 <span>15</span> Wildlife Habitats Protected <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">☀️ <span>5,000</span> Families on Renewables <span class="ticker-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="section-label reveal">Our Story</div>
+        <h2 class="section-title reveal reveal-delay-1">A Mission Rooted in <span style="color:var(--emerald)">Purpose</span></h2>
+        <p class="section-sub reveal reveal-delay-2">
+          Founded in 2015, EcoFuture has grown from a passionate group of environmentalists into a global movement. We believe every action—no matter how small—creates ripples that shape the future of our planet.
+        </p>
+        <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.8;margin-top:16px;" class="reveal reveal-delay-3">
+          Our vision: a world where humanity lives in harmony with nature, where clean air, clean water, and thriving ecosystems are not privileges but rights for every living being.
+        </p>
+
+        <div class="about-values reveal reveal-delay-3">
+          <div class="value-card">
+            <div class="value-icon">🌍</div>
+            <div class="value-title">Earth First</div>
+            <div class="value-desc">Every decision we make prioritizes planetary health above all else.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <div class="value-title">Community Power</div>
+            <div class="value-desc">Change starts at the grassroots. We empower local communities.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🔬</div>
+            <div class="value-title">Science-Led</div>
+            <div class="value-desc">Our strategies are grounded in the latest climate research.</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🌟</div>
+            <div class="value-title">Radical Hope</div>
+            <div class="value-desc">We act with optimism, turning challenges into opportunities.</div>
+          </div>
+        </div>
+
+        <div class="timeline reveal reveal-delay-4">
+          <div class="timeline-item">
+            <div class="timeline-year">2015</div>
+            <div class="timeline-event">Foundation & First Forest Drive</div>
+            <div class="timeline-desc">Planted 500 trees in our inaugural weekend.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2018</div>
+            <div class="timeline-event">Coastal Conservation Program</div>
+            <div class="timeline-desc">Launched beach cleanup network across 8 coastal cities.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2021</div>
+            <div class="timeline-event">10,000 Volunteer Milestone</div>
+            <div class="timeline-desc">Our network reached communities across 12 states.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-event">UN Climate Partnership</div>
+            <div class="timeline-desc">Recognized as a key partner in global reforestation goals.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal reveal-delay-2">
+        <div class="about-img-wrap">
+          <div class="about-img-pattern">
+            🌳🌿🦋🌺🦜
+            <p style="font-size:0.9rem;color:rgba(255,255,255,0.5);margin-top:12px;font-style:italic;">"The Earth does not belong to us;<br>we belong to the Earth."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INITIATIVES
+     ============================================================ -->
+<section id="initiatives">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-label reveal">What We Do</div>
+      <h2 class="section-title reveal reveal-delay-1" style="margin:0 auto 20px">Our <span style="color:var(--emerald)">Initiatives</span></h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;text-align:center">
+        Six pillars of action, one shared goal: a thriving planet for all.
+      </p>
+    </div>
+    <div class="initiatives-grid">
+      <div class="initiative-card reveal reveal-delay-1">
+        <div class="initiative-icon">🌳</div>
+        <div class="initiative-title">Tree Plantation</div>
+        <div class="initiative-desc">We've planted over 50,000 trees across degraded landscapes, reforesting ecosystems and creating carbon sinks for future generations.</div>
+        <button class="btn-learn">Learn More <span>→</span></button>
+      </div>
+      <div class="initiative-card reveal reveal-delay-2">
+        <div class="initiative-icon">🌊</div>
+        <div class="initiative-title">Beach Cleanup</div>
+        <div class="initiative-desc">Monthly cleanup drives across India's coastline remove tonnes of plastic waste and restore natural beach habitats for marine life.</div>
+        <button class="btn-learn">Learn More <span>→</span></button>
+      </div>
+      <div class="initiative-card reveal reveal-delay-3">
+        <div class="initiative-icon">🐅</div>
+        <div class="initiative-title">Wildlife Protection</div>
+        <div class="initiative-desc">Working with forest rangers and conservancies to safeguard endangered species and restore critical wildlife corridors and habitats.</div>
+        <button class="btn-learn">Learn More <span>→</span></button>
+      </div>
+      <div class="initiative-card reveal reveal-delay-4">
+        <div class="initiative-icon">☀️</div>
+        <div class="initiative-title">Renewable Energy Awareness</div>
+        <div class="initiative-desc">Educating families and businesses on solar, wind, and sustainable energy alternatives to reduce dependence on fossil fuels.</div>
+        <button class="btn-learn">Learn More <span>→</span></button>
+      </div>
+      <div class="initiative-card reveal reveal-delay-5">
+        <div class="initiative-icon">♻️</div>
+        <div class="initiative-title">Plastic-Free Communities</div>
+        <div class="initiative-desc">Building zero-waste neighbourhoods through community training, waste segregation systems, and local policy advocacy programs.</div>
+        <button class="btn-learn">Learn More <span>→</span></button>
+      </div>
+      <div class="initiative-card reveal reveal-delay-6">
+        <div class="initiative-icon">📚</div>
+        <div class="initiative-title">Environmental Education</div>
+        <div class="initiative-desc">School and college programs inspiring the next generation of eco-leaders through workshops, field trips, and curriculum resources.</div>
+        <button class="btn-learn">Learn More <span>→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     IMPACT
+     ============================================================ -->
+<section id="impact">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-label reveal">Our Impact</div>
+      <h2 class="section-title reveal reveal-delay-1" style="margin:0 auto 20px">Numbers That <span style="color:var(--emerald)">Speak</span></h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;text-align:center">
+        Real results, real impact—measured in lives transformed and ecosystems restored.
+      </p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card reveal reveal-delay-1">
+        <div class="impact-icon">🌳</div>
+        <div class="impact-number" data-target="50000" data-suffix="+" id="count1">0</div>
+        <div class="impact-label">Trees Planted</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-2">
+        <div class="impact-icon">🤝</div>
+        <div class="impact-number" data-target="10000" data-suffix="+" id="count2">0</div>
+        <div class="impact-label">Volunteers Mobilized</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-3">
+        <div class="impact-icon">🏘️</div>
+        <div class="impact-number" data-target="100" data-suffix="+" id="count3">0</div>
+        <div class="impact-label">Communities Reached</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-4">
+        <div class="impact-icon">♻️</div>
+        <div class="impact-number" data-target="250" data-suffix=" Tons" id="count4">0</div>
+        <div class="impact-label">Waste Recycled</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+     ============================================================ -->
+<section id="gallery">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-label reveal">Our Work</div>
+      <h2 class="section-title reveal reveal-delay-1" style="margin:0 auto 20px">Stories in <span style="color:var(--emerald)">Images</span></h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;text-align:center">
+        Moments captured from the field — every photo tells a story of change.
+      </p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox('🌳', 'Morning Plantation Drive — Tamil Nadu Forest')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#166534,#22c55e);--ar:3/4">🌳</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Morning Plantation Drive</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🌊', 'Beach Cleanup — Marina Beach, Chennai')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#0369a1,#38bdf8);--ar:4/3">🌊</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Marina Beach Cleanup</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🦋', 'Butterfly Conservation Zone — Western Ghats')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#7c3aed,#a78bfa);--ar:1/1">🦋</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Butterfly Conservation Zone</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('☀️', 'Solar Panel Installation — Rural Village')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#d97706,#fbbf24);--ar:4/3">☀️</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Solar Installation Drive</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🐘', 'Wildlife Corridor — Nilgiris')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#4a5568,#718096);--ar:3/4">🐘</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Elephant Wildlife Corridor</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('📚', 'School Eco-Workshop — 200 Students')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#0891b2,#22d3ee);--ar:4/3">📚</div>
+        <div class="gallery-overlay"><div class="gallery-caption">School Eco Workshop</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('♻️', 'Zero-Waste Market — Coimbatore')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#15803d,#4ade80);--ar:1/1">♻️</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Zero-Waste Market</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🌺', 'Native Species Garden — Madurai')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#be185d,#f472b6);--ar:4/3">🌺</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Native Species Garden</div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🦜', 'Bird Survey — Vedanthangal Sanctuary')">
+        <div class="gal-img" style="--bg:linear-gradient(135deg,#065f46,#10b981);--ar:3/2">🦜</div>
+        <div class="gallery-overlay"><div class="gallery-caption">Bird Survey Program</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="gal-img" id="lightboxImg" style="--bg:linear-gradient(135deg,#166534,#22c55e);--ar:4/3;font-size:6rem;"></div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<!-- ============================================================
+     VOLUNTEER
+     ============================================================ -->
+<section id="volunteer">
+  <div class="section-inner">
+    <div class="volunteer-grid">
+      <div class="volunteer-left">
+        <div class="section-label reveal">Get Involved</div>
+        <h2 class="section-title reveal reveal-delay-1">Be the <span style="color:var(--emerald)">Change</span><br>You Wish to See</h2>
+        <p class="section-sub reveal reveal-delay-2">
+          Every great forest starts with a single seed. Join thousands of changemakers who are planting hope every day.
+        </p>
+        <div class="perks-list">
+          <div class="perk-item reveal reveal-delay-2">
+            <div class="perk-icon">🌱</div>
+            <div>
+              <div class="perk-title">Make Real Impact</div>
+              <div class="perk-desc">See tangible results — from saplings you planted to communities you helped transform.</div>
+            </div>
+          </div>
+          <div class="perk-item reveal reveal-delay-3">
+            <div class="perk-icon">🏅</div>
+            <div>
+              <div class="perk-title">Earn Certifications</div>
+              <div class="perk-desc">Receive verified volunteer certificates recognized by leading environmental organizations.</div>
+            </div>
+          </div>
+          <div class="perk-item reveal reveal-delay-4">
+            <div class="perk-icon">🌍</div>
+            <div>
+              <div class="perk-title">Global Community</div>
+              <div class="perk-desc">Connect with 10,000+ like-minded eco-warriors from across the world.</div>
+            </div>
+          </div>
+          <div class="perk-item reveal reveal-delay-5">
+            <div class="perk-icon">📖</div>
+            <div>
+              <div class="perk-title">Learn & Grow</div>
+              <div class="perk-desc">Access expert-led workshops, webinars, and field training programs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="volunteer-right reveal reveal-delay-2">
+        <div class="form-card">
+          <div class="form-title">🌿 Join Our Movement</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Priya">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Sharma">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label>Area of Interest</label>
+            <select>
+              <option value="">Select an initiative...</option>
+              <option>Tree Plantation</option>
+              <option>Beach Cleanup</option>
+              <option>Wildlife Protection</option>
+              <option>Renewable Energy</option>
+              <option>Plastic-Free Communities</option>
+              <option>Environmental Education</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>City / Region</label>
+            <input type="text" placeholder="Chennai, Tamil Nadu">
+          </div>
+          <div class="form-group">
+            <label>Why do you want to volunteer?</label>
+            <textarea placeholder="Tell us what drives your passion for the environment..."></textarea>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="agree">
+            <label for="agree" style="font-size:0.85rem;text-transform:none;letter-spacing:0;color:var(--text-muted)">
+              I agree to EcoFuture's <a href="#" style="color:var(--emerald)">terms</a> and <a href="#" style="color:var(--emerald)">privacy policy</a>
+            </label>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="handleVolunteerSubmit()">
+            🌱 Submit Application
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-label reveal">Volunteer Stories</div>
+    <h2 class="section-title reveal reveal-delay-1">Voices of <span style="color:var(--emerald)">Change</span></h2>
+
+    <div class="testimonial-slider reveal reveal-delay-2">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Joining EcoFuture was the best decision of my life. Watching a barren hill transform into a lush forest over three years of weekends — that's a feeling no words can capture. I found my purpose here.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div>
+              <div class="author-name">Arun Kumar</div>
+              <div class="author-role">Tree Plantation Volunteer, Chennai — 4 years</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">The beach cleanup programs opened my eyes to the scale of plastic pollution. But more importantly, they showed me the power of collective action. One beach at a time, we're reclaiming our coast.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <div class="author-name">Meera Nair</div>
+              <div class="author-role">Coastal Conservation Volunteer, Kochi — 2 years</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Teaching schoolchildren about climate change and seeing their eyes light up with determination — that's where real change begins. EcoFuture gave me the tools and platform to make education count.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div>
+              <div class="author-name">Rajesh Patel</div>
+              <div class="author-role">Environmental Education Coordinator, Bengaluru — 3 years</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">As a wildlife photographer, partnering with EcoFuture's conservation team let me do what I love while genuinely protecting the animals I photograph. Every image I take now serves a greater cause.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Sneha Iyer</div>
+              <div class="author-role">Wildlife Protection Volunteer, Coimbatore — 5 years</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-arrows">
+        <button class="arrow-btn" onclick="moveSlider(-1)">←</button>
+        <button class="arrow-btn" onclick="moveSlider(1)">→</button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-label reveal">Got Questions?</div>
+      <h2 class="section-title reveal reveal-delay-1" style="margin:0 auto 20px">Frequently <span style="color:var(--emerald)">Asked</span></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal reveal-delay-1">
+        <div class="faq-q">How do I become a volunteer? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Simply fill out the volunteer registration form above. Once submitted, our team will review your application and reach out within 48 hours with onboarding details and upcoming event schedules.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <div class="faq-q">Is there an age requirement for volunteering? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Volunteers must be at least 16 years old. Those between 16–18 require parental consent. We welcome volunteers of all ages — we even have family-friendly events designed for children accompanied by adults.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <div class="faq-q">Are there any costs involved in volunteering? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>No! Volunteering with EcoFuture is completely free. We provide all necessary materials, equipment, and safety gear. For some specialized events, we also provide refreshments and transport from central meeting points.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-4">
+        <div class="faq-q">How can I donate to EcoFuture? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>You can donate via our website using UPI, net banking, or credit/debit cards. All donations above ₹500 are eligible for 80G tax exemption. You can also sponsor specific initiatives like tree plantation drives or school workshops.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-5">
+        <div class="faq-q">How does EcoFuture measure its environmental impact? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>We use a combination of satellite imagery, ground surveys, and third-party audits to track tree survival rates, waste diversion metrics, and community adoption of sustainable practices. All reports are published annually on our website.</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-6">
+        <div class="faq-q">Can organizations partner with EcoFuture for CSR activities? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Absolutely! We work with corporates, educational institutions, and government bodies on customized CSR programs. Write to us at krishitham2@gmail.com with your organization details and we'll design a partnership proposal tailored to your goals.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">Reach Us</div>
+    <h2 class="section-title reveal reveal-delay-1">Let's <span style="color:var(--emerald)">Connect</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal reveal-delay-1">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-val"><a href="tel:+918248719357">+91 82487 19357</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val"><a href="mailto:krishitham2@gmail.com">krishitham2@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Headquarters</div>
+            <div class="contact-detail-val">Chennai, Tamil Nadu, India — 600 001</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div class="contact-detail-text">
+            <div class="contact-detail-label">Office Hours</div>
+            <div class="contact-detail-val">Mon – Sat: 9:00 AM – 6:00 PM IST</div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="Twitter/X">🐦</a>
+          <a href="#" class="social-btn" title="Facebook">👍</a>
+          <a href="#" class="social-btn" title="LinkedIn">💼</a>
+          <a href="#" class="social-btn" title="YouTube">▶️</a>
+        </div>
+
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <strong>Chennai, Tamil Nadu</strong>
+          <small>Interactive map — EcoFuture HQ</small>
+        </div>
+      </div>
+
+      <div class="contact-right reveal reveal-delay-2">
+        <div class="form-card">
+          <div class="form-title">Send a Message 💬</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="you@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="How can we help?">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your query, collaboration idea, or how you'd like to contribute..." style="min-height:140px"></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="handleContactSubmit()">
+            Send Message ✉️
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">🌿 EcoFuture</span>
+      <p class="footer-tagline">Dedicated to building a sustainable planet through community action, conservation, and education since 2015.</p>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;letter-spacing:0.05em;text-transform:uppercase;font-weight:600;">Newsletter</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email address">
+        <button>Subscribe →</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#initiatives">Our Initiatives</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">Corporate Partners</a></li>
+        <li><a href="#">Internships</a></li>
+        <li><a href="#">Events Calendar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+918248719357">+91 82487 19357</a></li>
+        <li><a href="mailto:krishitham2@gmail.com">krishitham2@gmail.com</a></li>
+        <li><a href="#">Chennai, Tamil Nadu</a></li>
+        <li><a href="#">Press Enquiries</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 EcoFuture NGO. All rights reserved. Made with 💚 for the planet.</p>
+    <p>Designed for a <a href="#">greener tomorrow</a></p>
+  </div>
+</footer>
+
+<!-- Floating Action Button -->
+<div id="fab">
+  <button class="fab-btn top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>
+  <button class="fab-btn" onclick="window.location.href='#volunteer'" title="Join Us">🌱</button>
+</div>
+
+<!-- Success Toast -->
+<div id="toast" style="
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,var(--emerald),#16a34a);
+  color:white;padding:16px 28px;border-radius:100px;
+  font-weight:600;font-size:0.9rem;z-index:99999;
+  opacity:0;transition:all 0.4s ease;pointer-events:none;white-space:nowrap;
+  box-shadow:0 8px 30px rgba(34,197,94,0.4);
+">✅ Submitted successfully! We'll be in touch soon.</div>
+
+<script>
+/* ============================================================
+   LOADER
+   ============================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2200);
+});
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX - 6 + 'px';
+  cursor.style.top = mouseY - 6 + 'px';
+});
+
+(function animateRing() {
+  ringX += (mouseX - ringX - 18) * 0.12;
+  ringY += (mouseY - ringY - 18) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+})();
+
+document.querySelectorAll('a,button,.initiative-card,.gallery-item,.faq-q').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+});
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const prog = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('scroll-progress').style.width = prog + '%';
+});
+
+/* ============================================================
+   NAVBAR SCROLL
+   ============================================================ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ============================================================
+   HAMBURGER / MOBILE MENU
+   ============================================================ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+/* ============================================================
+   DARK/LIGHT THEME TOGGLE
+   ============================================================ */
+const themeBtn = document.getElementById('themeToggle');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.body.setAttribute('data-theme', isDark ? '' : 'light');
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+});
+
+/* ============================================================
+   LEAF PARTICLES
+   ============================================================ */
+const leafEmojis = ['🍃', '🌿', '🍀', '🌱', '🍂'];
+const leafContainer = document.getElementById('leafContainer');
+leafContainer.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;';
+
+function createLeaf() {
+  const leaf = document.createElement('div');
+  leaf.className = 'leaf-particle';
+  leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+  leaf.style.left = Math.random() * 100 + 'vw';
+  leaf.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+  leaf.style.animationDuration = (8 + Math.random() * 12) + 's';
+  leaf.style.animationDelay = (Math.random() * 5) + 's';
+  leafContainer.appendChild(leaf);
+  leaf.addEventListener('animationend', () => leaf.remove());
+}
+setInterval(createLeaf, 600);
+for (let i = 0; i < 8; i++) createLeaf();
+
+/* ============================================================
+   HERO CANVAS — starfield
+   ============================================================ */
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.5 + 0.3,
+    dx: (Math.random() - 0.5) * 0.3,
+    dy: (Math.random() - 0.5) * 0.3,
+    opacity: Math.random() * 0.4 + 0.1
+  });
+}
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(34,197,94,${p.opacity})`;
+    ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+  });
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============================================================
+   ANIMATED COUNTERS
+   ============================================================ */
+function animateCounter(el, target, suffix) {
+  let current = 0;
+  const duration = 2200;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current).toLocaleString() + suffix;
+  }, 16);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      animateCounter(el, target, suffix);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.impact-number[data-target]').forEach(el => counterObserver.observe(el));
+
+/* ============================================================
+   GALLERY LIGHTBOX
+   ============================================================ */
+function openLightbox(emoji, caption) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').textContent = emoji;
+  document.getElementById('lightboxCaption').textContent = caption;
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ============================================================
+   TESTIMONIAL SLIDER
+   ============================================================ */
+let currentSlide = 0;
+const track = document.getElementById('testimonialTrack');
+const cards = track.querySelectorAll('.testimonial-card');
+const dotsContainer = document.getElementById('sliderDots');
+
+cards.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.addEventListener('click', () => goToSlide(i));
+  dotsContainer.appendChild(dot);
+});
+
+function goToSlide(n) {
+  currentSlide = (n + cards.length) % cards.length;
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  dotsContainer.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+function moveSlider(dir) { goToSlide(currentSlide + dir); }
+
+setInterval(() => moveSlider(1), 5000);
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ============================================================
+   FORM SUBMISSIONS
+   ============================================================ */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg || '✅ Submitted! We\'ll be in touch soon.';
+  toast.style.opacity = '1';
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(20px)';
+  }, 3500);
+}
+function handleVolunteerSubmit() { showToast('🌱 Application received! Welcome to EcoFuture!'); }
+function handleContactSubmit() { showToast('✉️ Message sent! We\'ll respond within 24 hours.'); }
+
+/* ============================================================
+   PARALLAX HERO
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('hero');
+  const offset = window.scrollY;
+  if (offset < window.innerHeight) {
+    hero.style.backgroundPositionY = offset * 0.4 + 'px';
+    const earthIll = hero.querySelector('.earth-illustration');
+    if (earthIll) earthIll.style.transform = `translateY(${offset * 0.15}px)`;
+  }
+});
+
+/* ============================================================
+   MOUSE GLOW EFFECT
+   ============================================================ */
+document.addEventListener('mousemove', (e) => {
+  const glow = document.getElementById('mouseGlow');
+  if (glow) {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  }
+});
+
+// Create persistent glow element
+const glow = document.createElement('div');
+glow.id = 'mouseGlow';
+glow.style.cssText = `
+  position:fixed;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(34,197,94,0.06) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;z-index:0;
+  transform:translate(-50%,-50%);transition:left 0.3s ease,top 0.3s ease;
+`;
+document.body.appendChild(glow);
+
+console.log('🌿 EcoFuture website loaded. Building a greener future together.');
+</script>
+</body>
+</html>
